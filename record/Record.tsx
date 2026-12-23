@@ -3,11 +3,11 @@ import React from "react";import {createRoot} from "react-dom/client";import son
 import {useEffect,useRef,useState} from "react"
 type Song={id:number,title:string,artist:string,year:number,spot:string,clip:string}
 type Game={room:string,rev:number,waiting:boolean,me:number,turn:number,finish:boolean,clip:string,lines:Song[][],last:null|{song:Song,ok:boolean,skip:boolean,who:number}}
-function answer(s:Song){return <div className="song"><strong>{s.year}</strong><div>{s.title}<small>{s.artist}</small><a target="_blank" rel="noreferrer" href={"https://open.spotify.com/track/"+s.spot}>Spotify ↗</a></div></div>}
+function answer(s:Song){return <div className="song"><strong>{s.year}</strong><div>{s.title}<small>{s.artist}</small><a target="_blank" rel="noreferrer" href={"https://open.spotify.com/track/"+s.spot}>Spotify →</a></div></div>}
 function Listen({url}:{url:string}){
  const ref=useRef<HTMLAudioElement>(null),[playing,play]=useState(false),[err,error]=useState(false)
  return <><audio ref={ref} src={url} preload="none" onPlaying={()=>play(true)} onPause={()=>play(false)} onError={()=>error(true)}/>
- <button className="red" onClick={()=>{const a=ref.current!;if(!a.paused)a.pause();else{if(err)a.load();error(false);a.play().catch(()=>error(true))}}}>{playing?"Ⅱ  Pause":err?"↻  Nochmal versuchen":"▶  Hörprobe starten"}</button>{err&&<p>Hörprobe nicht verfügbar. Prüfe deine Verbindung oder überspringe den Song.</p>}</>
+ <button className="red" onClick={()=>{const a=ref.current!;if(!a.paused)a.pause();else{if(err)a.load();error(false);a.play().catch(()=>error(true))}}}>{playing?"Ⅱ  Pause":err?"↻  Nochmal versuchen":"▶︎  Hörprobe starten"}</button>{err&&<p>Hörprobe nicht verfügbar. Prüfe deine Verbindung oder überspringe den Song.</p>}</>
 }
 export default function Home(){
  const [mode,set]=useState("home"),[code,C]=useState(""),[n,N]=useState(""),[s,S]=useState<Song|null>(null),[g,G]=useState<Game|null>(null),[msg,M]=useState(""),[show,H]=useState(false),[busy,B]=useState(false)
@@ -73,7 +73,7 @@ export default function Home(){
  {mode==="home"&&<>
  <div className="cover"><div className="vinyl"><i>Record</i></div><b>150<br/>SONGS</b></div>
  <h1>Wann war das?</h1>
- <button className="red" onClick={()=>set("online")}>Online zu zweit <span>↗</span></button>
+ <button className="red" onClick={()=>set("online")}>Online zu zweit <span>→</span></button>
  <button onClick={()=>set("cards")}>Kartennummer eingeben <span>→</span></button>
  
  <details><summary>Wie geht’s?</summary><p>Ihr startet mit je einem Song. Hört abwechselnd eine Spotify-Hörprobe und tippt auf die richtige Lücke in eurer eigenen Zeitreihe. Gleiches Jahr? Beide Seiten zählen. Wer nach gleich vielen Zügen zuerst zehn Karten hat, gewinnt. Bei Gleichstand geht’s weiter.</p><p>Mit Papierkarten tippt ihr die Nummer von der QR-Seite ein. Hört zu, legt die Karte und dreht sie zur Kontrolle um.</p></details></>}
@@ -86,7 +86,7 @@ export default function Home(){
  {mode==="online"&&<><small>01　/　ZWEI HANDYS</small><h1>Online zu zweit</h1>
  <button disabled={busy} className="red" onClick={()=>send("new")}>Raum erstellen <span>＋</span></button><p>Oder gib den sechsstelligen Raumcode ein. Lasst beide die Seite während des Spiels geöffnet.</p>
  <form onSubmit={e=>{e.preventDefault();send("join")}}><input aria-label="Raumcode" placeholder="ABC123" value={code} onChange={e=>C(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6))}/><button disabled={busy||code.length!==6}>Beitreten</button></form></>}
- {mode==="room"&&g&&(g.waiting?<><small>DEIN RAUMCODE</small><h1 className="code">{g.room}</h1><p>Warte auf die zweite Person. Teile den Code oder Link. Lasst die App während der Partie auf beiden Geräten offen.</p><button className="red" onClick={async()=>{let url=location.origin+location.pathname+"?room="+g.room;try{if(navigator.share)await navigator.share({title:"Record",url});else{await navigator.clipboard.writeText(url);M("Link kopiert")}}catch{}}}>Einladungslink teilen ↗</button></>:<>
+ {mode==="room"&&g&&(g.waiting?<><small>DEIN RAUMCODE</small><h1 className="code">{g.room}</h1><p>Warte auf die zweite Person. Teile den Code oder Link. Lasst die App während der Partie auf beiden Geräten offen.</p><button className="red" onClick={async()=>{let url=location.origin+location.pathname+"?room="+g.room;try{if(navigator.share)await navigator.share({title:"Record",url});else{await navigator.clipboard.writeText(url);M("Link kopiert")}}catch{}}}>Einladungslink teilen →</button></>:<>
  <small>RAUM {g.room}　 /　 DU {line.length} : {other.length} GEGENSEITE</small>
  <h1>{g.finish?(line.length===other.length?"Unentschieden":line.length>other.length?"Du gewinnst!":"Du verlierst"):mine?"Du bist dran":"Gegenseite am Zug"}</h1>
  {g.last&&<aside><small>{g.last.who===g.me?"DEIN ZUG":"GEGENSEITE"} · {g.last.skip?"ÜBERSPRUNGEN":g.last.ok?"RICHTIG":"DANEBEN"}</small>{answer(g.last.song)}</aside>}
