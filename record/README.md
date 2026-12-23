@@ -8,7 +8,7 @@ Die Dateien liegen direkt im Stammverzeichnis. In Settings → Pages „Deploy f
 
 ## Zu zweit
 
-Ein Gerät erstellt einen Raum und teilt den Code oder Link. Auf dem anderen Gerät beitreten. Beide Geräte müssen die Seite geöffnet halten. Ein Neuladen beendet die Partie. PeerJS Cloud vermittelt die Verbindung. Das erste Gerät verwaltet den Spielstand im Arbeitsspeicher. Manche Netzwerke blockieren WebRTC. Für Hörproben ist Internet erforderlich. Spotify kann die Verfügbarkeit ändern.
+Ein Gerät erstellt einen Raum und teilt den Code oder Link. Auf dem anderen Gerät beitreten. Kurzes Wechseln der App oder Neuladen ist möglich, die Geräte verbinden sich selbst wieder. „Menü“ beendet die Partie. PeerJS Cloud vermittelt die Verbindung. Das erste Gerät verwaltet den Spielstand im Arbeitsspeicher. Manche Netzwerke blockieren WebRTC. Für Hörproben ist Internet erforderlich. Spotify kann die Verfügbarkeit ändern.
 
 ## Entwicklung
 
